@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Research | Kaarshe</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d7af5",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#101622",
+                        "slate-custom": "#0d121c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <script>
+            (function () {
+                try {
+                    const stored = localStorage.getItem('theme');
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const useDark = stored ? stored === 'dark' : prefersDark;
+                    document.documentElement.classList.toggle('dark', useDark);
+                } catch (e) { }
+            })();
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-header {
+            backdrop-filter: blur(12px);
+            background-color: rgba(248, 249, 252, 0.8);
+        }
+
+        .dark .glass-header {
+            background-color: rgba(16, 22, 34, 0.8);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-custom dark:text-white font-display transition-colors duration-300 overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-20">
+            <div class="flex items-center gap-6 lg:gap-10">
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined text-xl">insights</span>
+                    </div>
+                    <h2 class="hidden sm:block text-xl font-black tracking-tighter uppercase italic">Kaarshe</h2>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="vision.html">THE VISION</a>
+                    <a aria-current="page" class="text-sm font-semibold tracking-wide text-primary"
+                        href="research.html">RESEARCH</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="insights.html">INSIGHTS</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="bio.html">BIO</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="about.html">ABOUT</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-6">
+                <button aria-label="Toggle dark mode" aria-pressed="false"
+                    class="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-colors px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest"
+                    id="themeToggle" type="button">
+                    <span class="material-symbols-outlined text-base" id="themeToggleIcon">dark_mode</span>
+                    <span class="hidden sm:inline" id="themeToggleText">Dark</span>
+                </button>
+                <a class="bg-primary hover:bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all shadow-lg shadow-primary/20"
+                    href="contact.html">Connect</a>
+                <button aria-controls="mobileNav" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center size-11 rounded-full border border-gray-200 dark:border-gray-800 hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
+                    id="mobileNavButton" type="button">
+                    <span class="material-symbols-outlined text-gray-600 dark:text-gray-300">menu</span>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden border-t border-gray-200 dark:border-gray-800" id="mobileNav">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-5 flex flex-col gap-3">
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="vision.html">THE VISION</a>
+                <a class="text-sm font-semibold tracking-wide text-primary" href="research.html">RESEARCH</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="insights.html">INSIGHTS</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="bio.html">BIO</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="about.html">ABOUT</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="contact.html">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-20">
+        <div class="mb-12">
+            <nav class="flex gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">
+                <a class="hover:text-primary" href="index.html">Home</a>
+                <span>/</span>
+                <span class="text-slate-custom dark:text-white">Research</span>
+            </nav>
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight">Research <span
+                    class="text-primary italic">Library</span></h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-5 max-w-2xl text-lg leading-relaxed font-medium">
+                Downloadable briefs, whitepapers, and case studies focused on governance systems, urban policy, digital
+                security, and economic resilience.
+            </p>
+        </div>
+
+        <!-- Search / Filters (inspired by code4, restyled to match index.html) -->
+        <section
+            class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 md:p-8 mb-12">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-end">
+                <div class="xl:col-span-6 flex flex-col gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400">Search</span>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                        <input
+                            class="w-full pl-12 pr-4 py-3 bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-2xl focus:ring-2 focus:ring-primary focus:border-primary text-sm transition-all"
+                            placeholder="Search by keywords, title, or tag..." type="text" />
+                    </div>
+                </div>
+                <div class="xl:col-span-6 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400">Year</span>
+                        <select
+                            class="bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-2xl text-sm py-3 px-4 focus:ring-primary">
+                            <option>All</option>
+                            <option>2025</option>
+                            <option>2024</option>
+                            <option>2023</option>
+                            <option>Archive</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400">Topic</span>
+                        <select
+                            class="bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-2xl text-sm py-3 px-4 focus:ring-primary">
+                            <option>All</option>
+                            <option>Governance</option>
+                            <option>Urban Policy</option>
+                            <option>Digital Security</option>
+                            <option>Economics</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400">Format</span>
+                        <select
+                            class="bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-2xl text-sm py-3 px-4 focus:ring-primary">
+                            <option>All</option>
+                            <option>Whitepaper</option>
+                            <option>Case Study</option>
+                            <option>Briefing</option>
+                            <option>Dataset</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400">Sort</span>
+                        <select
+                            class="bg-gray-50 dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-2xl text-sm py-3 px-4 focus:ring-primary">
+                            <option>Newest</option>
+                            <option>Most Downloaded</option>
+                            <option>A–Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured list (keeps the landing-page pattern) -->
+        <section class="bg-slate-custom rounded-3xl overflow-hidden">
+            <div class="px-6 md:px-10 py-10 text-white">
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="h-[1px] w-12 bg-gray-600"></span>
+                    <h2 class="text-xs font-bold tracking-[0.4em] uppercase text-gray-400">Featured Research</h2>
+                </div>
+
+                <div class="divide-y divide-gray-800">
+                    <a class="group py-10 flex flex-col md:flex-row md:items-center justify-between gap-8 cursor-pointer hover:bg-white/5 px-4 rounded-2xl transition-all"
+                        href="paper.html">
+                        <div class="flex items-center gap-10">
+                            <span
+                                class="text-gray-600 font-mono text-xl group-hover:text-primary transition-colors">01</span>
+                            <div>
+                                <h3
+                                    class="text-2xl md:text-3xl font-bold group-hover:translate-x-2 transition-transform">
+                                    Urban Policy &amp; Smart Infrastructure</h3>
+                                <p class="text-gray-500 mt-2">Whitepaper • Published 2024</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 w-full justify-center md:w-auto md:justify-end">
+                            <span
+                                class="material-symbols-outlined text-gray-600 group-hover:text-white transition-colors">download</span>
+                            <span
+                                class="material-symbols-outlined text-gray-600 group-hover:text-primary transition-all scale-150">arrow_right_alt</span>
+                        </div>
+                    </a>
+
+                    <a class="group py-10 flex flex-col md:flex-row md:items-center justify-between gap-8 cursor-pointer hover:bg-white/5 px-4 rounded-2xl transition-all"
+                        href="paper-ethics-of-algorithmic-justice.html">
+                        <div class="flex items-center gap-10">
+                            <span
+                                class="text-gray-600 font-mono text-xl group-hover:text-primary transition-colors">02</span>
+                            <div>
+                                <h3
+                                    class="text-2xl md:text-3xl font-bold group-hover:translate-x-2 transition-transform">
+                                    The Ethics of Algorithmic Justice</h3>
+                                <p class="text-gray-500 mt-2">Case Study • Published 2023</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 w-full justify-center md:w-auto md:justify-end">
+                            <span
+                                class="material-symbols-outlined text-gray-600 group-hover:text-white transition-colors">download</span>
+                            <span
+                                class="material-symbols-outlined text-gray-600 group-hover:text-primary transition-all scale-150">arrow_right_alt</span>
+                        </div>
+                    </a>
+
+                    <a class="group py-10 flex flex-col md:flex-row md:items-center justify-between gap-8 cursor-pointer hover:bg-white/5 px-4 rounded-2xl transition-all"
+                        href="paper-climate-adaptation-coastal-cities.html">
+                        <div class="flex items-center gap-10">
+                            <span
+                                class="text-gray-600 font-mono text-xl group-hover:text-primary transition-colors">03</span>
+                            <div>
+                                <h3
+                                    class="text-2xl md:text-3xl font-bold group-hover:translate-x-2 transition-transform">
+                                    Climate Adaptation in Coastal Cities</h3>
+                                <p class="text-gray-500 mt-2">Analysis • Published 2023</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 w-full justify-center md:w-auto md:justify-end">
+                            <span
+                                class="material-symbols-outlined text-gray-600 group-hover:text-white transition-colors">download</span>
+                            <span
+                                class="material-symbols-outlined text-gray-600 group-hover:text-primary transition-all scale-150">arrow_right_alt</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid library -->
+        <section class="mt-14">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="text-3xl font-black tracking-tighter uppercase">Browse Library</h2>
+                    <div class="h-1.5 w-24 bg-primary mt-5"></div>
+                    <p class="text-gray-500 dark:text-gray-400 font-medium mt-6">A curated archive of policy tools and
+                        research artifacts.</p>
+                </div>
+                <a class="text-primary font-bold text-sm tracking-widest uppercase flex items-center gap-2 group"
+                    href="contact.html">
+                    Request a Paper <span
+                        class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <article
+                    class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 hover:border-primary transition-colors">
+                    <div class="flex items-start justify-between gap-6">
+                        <div>
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest">Briefing</span>
+                            <h3 class="text-xl font-bold mt-3">Sovereign Digital Currency: Security &amp; Design</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mt-4 leading-relaxed">Implementation
+                                guardrails for privacy, fraud prevention, and public trust.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-primary">shield</span>
+                    </div>
+                    <div class="mt-8 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+                        <span class="text-gray-400">2024</span>
+                        <a class="text-primary hover:opacity-80" href="paper.html">Download</a>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 hover:border-primary transition-colors">
+                    <div class="flex items-start justify-between gap-6">
+                        <div>
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest">Whitepaper</span>
+                            <h3 class="text-xl font-bold mt-3">Resilient Supply Chains Playbook</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mt-4 leading-relaxed">A framework for
+                                risk mapping, redundancy, and strategic stockpiles.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-primary">inventory_2</span>
+                    </div>
+                    <div class="mt-8 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+                        <span class="text-gray-400">2024</span>
+                        <a class="text-primary hover:opacity-80" href="paper.html">Download</a>
+                    </div>
+                </article>
+
+                <article
+                    class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl p-8 hover:border-primary transition-colors">
+                    <div class="flex items-start justify-between gap-6">
+                        <div>
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest">Case Study</span>
+                            <h3 class="text-xl font-bold mt-3">AI Procurement &amp; Public Sector Risk</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mt-4 leading-relaxed">How to evaluate
+                                vendors, model risk, and ensure accountability.</p>
+                        </div>
+                        <span class="material-symbols-outlined text-primary">model_training</span>
+                    </div>
+                    <div class="mt-8 flex items-center justify-between text-xs font-bold uppercase tracking-widest">
+                        <span class="text-gray-400">2023</span>
+                        <a class="text-primary hover:opacity-80" href="paper.html">Download</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-background-light dark:bg-background-dark py-16 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between gap-12">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm">insights</span>
+                        </div>
+                        <h2 class="text-lg font-black tracking-tighter uppercase italic">Kaarshe</h2>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Defining the next generation of policy through rigorous data analysis and visionary thinking.
+                    </p>
+                    <div class="flex gap-4">
+                        <a aria-label="Email" class="text-gray-400 hover:text-primary transition-colors"
+                            href="mailto:hello@kaarshe.example"><span class="material-symbols-outlined">mail</span></a>
+                        <a aria-label="X (Twitter)" class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://x.com" rel="noopener noreferrer" target="_blank">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2H21.5l-7.116 8.134L22.75 22h-6.54l-5.13-6.708L5.21 22H1.95l7.61-8.7L1.25 2h6.706l4.637 6.09L18.244 2Zm-1.147 18.03h1.804L6.95 3.866H5.016l12.08 16.164Z" />
+                            </svg>
+                        </a>
+                        <a aria-label="Facebook" class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://facebook.com" rel="noopener noreferrer" target="_blank">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6h1.6V5.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V11H7.5v3h2.6v8h3.4Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Platforms</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="research.html">Research</a></li>
+                            <li><a class="hover:text-primary" href="insights.html">Blog</a></li>
+                            <li><a class="hover:text-primary" href="podcasts.html">Podcasts</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Company</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="about.html">About</a></li>
+                            <li><a class="hover:text-primary" href="contact.html">Contact</a></li>
+                            <li><a class="hover:text-primary" href="speaking.html">Speaking</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Legal</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="privacy.html">Privacy</a></li>
+                            <li><a class="hover:text-primary" href="terms.html">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                <p>© 2024 KAARSHE VISIONARY. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-8">
+                    <a href="privacy.html">PRIVACY</a>
+                    <a href="terms.html">TERMS</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const button = document.getElementById('mobileNavButton');
+            const menu = document.getElementById('mobileNav');
+            if (!button || !menu) return;
+
+            function setOpen(isOpen) {
+                menu.classList.toggle('hidden', !isOpen);
+                button.setAttribute('aria-expanded', String(isOpen));
+                const icon = button.querySelector('.material-symbols-outlined');
+                if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+            }
+
+            setOpen(false);
+            button.addEventListener('click', () => {
+                const isOpen = button.getAttribute('aria-expanded') === 'true';
+                setOpen(!isOpen);
+            });
+        })();
+
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeToggleIcon');
+            const text = document.getElementById('themeToggleText');
+            if (!toggle) return;
+
+            function isDark() {
+                return root.classList.contains('dark');
+            }
+
+            function sync() {
+                const dark = isDark();
+                toggle.setAttribute('aria-pressed', String(dark));
+                toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                if (icon) icon.textContent = dark ? 'light_mode' : 'dark_mode';
+                if (text) text.textContent = dark ? 'Light' : 'Dark';
+            }
+
+            toggle.addEventListener('click', () => {
+                const nextDark = !isDark();
+                root.classList.toggle('dark', nextDark);
+                try {
+                    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+                } catch (e) { }
+                sync();
+            });
+
+            sync();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bio | Kaarshe</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d7af5",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#101622",
+                        "slate-custom": "#0d121c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <script>
+            (function () {
+                try {
+                    const stored = localStorage.getItem('theme');
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const useDark = stored ? stored === 'dark' : prefersDark;
+                    document.documentElement.classList.toggle('dark', useDark);
+                } catch (e) { }
+            })();
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-header {
+            backdrop-filter: blur(12px);
+            background-color: rgba(248, 249, 252, 0.8);
+        }
+
+        .dark .glass-header {
+            background-color: rgba(16, 22, 34, 0.8);
+        }
+
+        .section-accent {
+            width: 32px;
+            height: 2px;
+            background-color: #3d7af5;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body
+    class="antialiased bg-background-light dark:bg-background-dark text-slate-custom dark:text-white font-display transition-colors duration-300 overflow-x-hidden">
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-20">
+            <div class="flex items-center gap-6 lg:gap-10">
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined text-xl">insights</span>
+                    </div>
+                    <h2 class="hidden sm:block text-xl font-black tracking-tighter uppercase italic">Kaarshe</h2>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="vision.html">THE VISION</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="research.html">RESEARCH</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="insights.html">INSIGHTS</a>
+                    <a aria-current="page" class="text-sm font-semibold tracking-wide text-primary"
+                        href="bio.html">BIO</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="about.html">ABOUT</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-6">
+                <button aria-label="Toggle dark mode" aria-pressed="false"
+                    class="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-colors px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest"
+                    id="themeToggle" type="button">
+                    <span class="material-symbols-outlined text-base" id="themeToggleIcon">dark_mode</span>
+                    <span class="hidden sm:inline" id="themeToggleText">Dark</span>
+                </button>
+                <a class="bg-primary hover:bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all shadow-lg shadow-primary/20"
+                    href="contact.html">Connect</a>
+                <button aria-controls="mobileNav" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center size-11 rounded-full border border-gray-200 dark:border-gray-800 hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
+                    id="mobileNavButton" type="button">
+                    <span class="material-symbols-outlined text-gray-600 dark:text-gray-300">menu</span>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden border-t border-gray-200 dark:border-gray-800" id="mobileNav">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-5 flex flex-col gap-3">
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="vision.html">THE VISION</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="research.html">RESEARCH</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="insights.html">INSIGHTS</a>
+                <a class="text-sm font-semibold tracking-wide text-primary" href="bio.html">BIO</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="about.html">ABOUT</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="contact.html">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- New Bio Design (from Bi.html) -->
+    <section class="relative pt-28 overflow-hidden bg-slate-custom">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24 flex flex-col md:flex-row items-center gap-16 relative z-10">
+            <div class="md:w-1/2 text-white">
+                <span
+                    class="inline-block px-4 py-1.5 mb-6 rounded-full border border-primary/40 text-primary text-[10px] font-bold tracking-[0.2em] uppercase">Press
+                    &amp; Media Official</span>
+                <h1 class="text-6xl md:text-8xl font-black leading-none tracking-tight mb-8">
+                    BIO<span class="text-primary italic">GRAPHY</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-lg font-light leading-relaxed">
+                    A comprehensive overview of Kaarshe's journey from academic research to the forefront of political
+                    innovation and structural reform.
+                </p>
+            </div>
+            <div class="md:w-1/2 flex justify-center md:justify-end">
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-4 bg-primary/20 rounded-2xl blur-xl group-hover:bg-primary/30 transition-all">
+                    </div>
+                    <div
+                        class="relative w-full max-w-sm sm:max-w-md md:w-96 aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                        <div class="w-full h-full bg-cover bg-center" data-alt="Formal portrait of Kaarshe"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD8TqoxUtsVeFOYpUDV7qGR6x3NBSojP8afozxnLQYpwbFNpqfoEk9CqnMVF3lVymPyN2FPjGBilE_u18rL7N7ZROuFoIBt4BvGRRIWfK_L8cQtAatal_DBW4ykoeHVF5AxikRzzIF7efnb0X21wiWC7HmBEmmXxvE4hBuo4PWEiNkeFHcauiPWLJ5pnbdI_rkG6ZkGTzxfbKBwmX7nZA4bt-TE8ESEAKCjo-U5FJdoIcq3E-ec-aFP1PjRiOqUAOwUsOuwjxrl-3g');">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 right-0 opacity-10 pointer-events-none">
+            <span class="material-symbols-outlined text-[400px] text-white">person</span>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <div class="lg:col-span-8 space-y-20">
+                <section id="early-life">
+                    <div class="section-accent"></div>
+                    <h2 class="text-3xl font-black tracking-tight uppercase mb-8">Early Life &amp; Education</h2>
+                    <div
+                        class="prose prose-slate dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed space-y-6 break-words">
+                        <p>
+                            Born into a family of educators and civil servants, Kaarshe’s early life was marked by a
+                            profound interest in the intersection of community dynamics and systemic governance. This
+                            early exposure fostered a lifelong commitment to understanding how institutional frameworks
+                            can be designed to better serve the populace.
+                        </p>
+                        <p>
+                            Kaarshe holds a Doctorate in Public Policy with a specialization in Algorithmic Governance
+                            from the Institute for Advanced Systems. Their undergraduate years were spent studying
+                            Political Science and Computational Economics, providing the technical foundation for what
+                            would later become a revolutionary approach to data-driven policy making.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="academic-career">
+                    <div class="section-accent"></div>
+                    <h2 class="text-3xl font-black tracking-tight uppercase mb-8">Academic Career</h2>
+                    <div
+                        class="prose prose-slate dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed space-y-6 break-words">
+                        <p>
+                            Before entering the political arena, Kaarshe served as a Senior Research Fellow at the
+                            Center for Global Governance. During this tenure, they published over forty peer-reviewed
+                            papers focusing on the socioeconomic impacts of digital transformation in emerging markets.
+                        </p>
+                        <p>
+                            Their seminal work, "The Architecture of Equity," is currently utilized as a core text in
+                            several graduate-level international relations programs. Kaarshe continues to guest lecture
+                            at leading universities, bridging the gap between theoretical research and practical
+                            application.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="political-service">
+                    <div class="section-accent"></div>
+                    <h2 class="text-3xl font-black tracking-tight uppercase mb-8">Political Service</h2>
+                    <div
+                        class="prose prose-slate dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed space-y-6 break-words">
+                        <p>
+                            Kaarshe's political career began with an appointment as the Lead Strategic Advisor for
+                            Digital Infrastructure. Their success in streamlining metropolitan governance systems led
+                            to a wider mandate, eventually overseeing national-level policy initiatives focused on
+                            economic resilience and transparent administration.
+                        </p>
+                        <p>
+                            As a visionary leader, Kaarshe has championed the 'Human-Centric Data' movement, which
+                            advocates for citizen privacy while leveraging big data for efficient public service
+                            delivery. Their legislative contributions have been instrumental in modernizing the
+                            regulatory landscape for emerging technologies.
+                        </p>
+                    </div>
+                </section>
+
+                <section id="awards">
+                    <div class="section-accent"></div>
+                    <h2 class="text-3xl font-black tracking-tight uppercase mb-8">Awards &amp; Recognition</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div
+                            class="p-6 border border-gray-100 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900/50">
+                            <span class="text-primary font-bold text-sm block mb-2">2023</span>
+                            <h4 class="font-bold text-lg mb-1">Global Governance Award</h4>
+                            <p class="text-sm text-gray-500">For excellence in digital policy innovation.</p>
+                        </div>
+                        <div
+                            class="p-6 border border-gray-100 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900/50">
+                            <span class="text-primary font-bold text-sm block mb-2">2021</span>
+                            <h4 class="font-bold text-lg mb-1">Visionary Researcher Medal</h4>
+                            <p class="text-sm text-gray-500">National Academy of Strategic Studies.</p>
+                        </div>
+                        <div
+                            class="p-6 border border-gray-100 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900/50">
+                            <span class="text-primary font-bold text-sm block mb-2">2020</span>
+                            <h4 class="font-bold text-lg mb-1">Public Service Excellence</h4>
+                            <p class="text-sm text-gray-500">Recognition for infrastructure reform.</p>
+                        </div>
+                        <div
+                            class="p-6 border border-gray-100 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900/50">
+                            <span class="text-primary font-bold text-sm block mb-2">2018</span>
+                            <h4 class="font-bold text-lg mb-1">Top 40 Under 40</h4>
+                            <p class="text-sm text-gray-500">Leading voices in global diplomacy.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="lg:col-span-4">
+                <div class="sticky top-28 space-y-12">
+                    <div
+                        class="bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-8 rounded-2xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">download_for_offline</span>
+                            Press Kit
+                        </h3>
+                        <div class="space-y-4">
+                            <a class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-primary/10 transition-colors group"
+                                href="mailto:press@kaarshe.vision?subject=Full%20Biography%20PDF%20Request">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-gray-400 group-hover:text-primary">description</span>
+                                    <span class="text-sm font-semibold">Full Biography (PDF)</span>
+                                </div>
+                                <span class="material-symbols-outlined text-sm text-gray-400">download</span>
+                            </a>
+                            <a class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-primary/10 transition-colors group"
+                                href="mailto:press@kaarshe.vision?subject=High-Res%20Portraits%20Request">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-gray-400 group-hover:text-primary">image</span>
+                                    <span class="text-sm font-semibold">High-Res Portraits</span>
+                                </div>
+                                <span class="material-symbols-outlined text-sm text-gray-400">download</span>
+                            </a>
+                            <a class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg hover:bg-primary/10 transition-colors group"
+                                href="mailto:press@kaarshe.vision?subject=Media%20Fact%20Sheet%20Request">
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="material-symbols-outlined text-gray-400 group-hover:text-primary">media_output</span>
+                                    <span class="text-sm font-semibold">Media Fact Sheet</span>
+                                </div>
+                                <span class="material-symbols-outlined text-sm text-gray-400">download</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-gray-500">Photo Gallery</h3>
+                            <a class="text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-primary transition-colors"
+                                href="photo-gallery.html">View all</a>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <a class="group relative aspect-square rounded-xl overflow-hidden border border-gray-100 dark:border-gray-800 bg-gray-100 dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow"
+                                href="https://lh3.googleusercontent.com/aida-public/AB6AXuDhXSEQpNFIaX1f-3IY0YKFYXtUtokERVM3SYD3xzZRVPSO9fdgeH3dY7nSokeja-wuRPUA6nfoHLH6nOorWHzFDKuRPAOBKh3_GYcf3QOAg46rcLsHKmpEQmt5MKLXruSzSx50jceozQlPa0p2ARsjLl0Zso9W11S4hFlVZ0FrJbhy1oKh6d2u8lzhXcRsd5LsvKz6ez2QK770_6l8dsqcRqUO-XwbAmzOQ6dh0Gh-Z-nabOYoqvse4_tap2TdIRlW1zGx48-dgfo"
+                                target="_blank" rel="noopener noreferrer">
+                                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Kaarshe speaking at summit"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhXSEQpNFIaX1f-3IY0YKFYXtUtokERVM3SYD3xzZRVPSO9fdgeH3dY7nSokeja-wuRPUA6nfoHLH6nOorWHzFDKuRPAOBKh3_GYcf3QOAg46rcLsHKmpEQmt5MKLXruSzSx50jceozQlPa0p2ARsjLl0Zso9W11S4hFlVZ0FrJbhy1oKh6d2u8lzhXcRsd5LsvKz6ez2QK770_6l8dsqcRqUO-XwbAmzOQ6dh0Gh-Z-nabOYoqvse4_tap2TdIRlW1zGx48-dgfo');">
+                                </div>
+                                <div
+                                    class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-custom/80 via-slate-custom/35 to-transparent">
+                                    <p class="text-white font-bold leading-tight">Summit Keynote</p>
+                                    <p class="text-white/80 text-xs">Speaking engagement</p>
+                                </div>
+                            </a>
+                            <a class="group relative aspect-square rounded-xl overflow-hidden border border-gray-100 dark:border-gray-800 bg-gray-100 dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow"
+                                href="https://lh3.googleusercontent.com/aida-public/AB6AXuAlsm61TQOw-S0rIg6LU7PS2u4WAw-GOZ76FsLjwoMD0NrdDtSbCfoZn1_UcP0Z5zF__-IuHVnfEb4gqVI3rWQojzoKig_tQBbXMUPuzPdQqKeRWFDM73IM4p6OqqCsCJR9rAASpH_bU6yDu5kBhp50WQ43JUQEXAW0CkgVIflTsXAkzv9Z9y_oiTCapV9UcOTzmARELFLeDEN0V_DpBBoD9xx-nyPl4InrIq7GC9cBdLVs1mxW5-eIkq1eEatP95t_FEHedRLY_Tg"
+                                target="_blank" rel="noopener noreferrer">
+                                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Kaarshe in research lab"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAlsm61TQOw-S0rIg6LU7PS2u4WAw-GOZ76FsLjwoMD0NrdDtSbCfoZn1_UcP0Z5zF__-IuHVnfEb4gqVI3rWQojzoKig_tQBbXMUPuzPdQqKeRWFDM73IM4p6OqqCsCJR9rAASpH_bU6yDu5kBhp50WQ43JUQEXAW0CkgVIflTsXAkzv9Z9y_oiTCapV9UcOTzmARELFLeDEN0V_DpBBoD9xx-nyPl4InrIq7GC9cBdLVs1mxW5-eIkq1eEatP95t_FEHedRLY_Tg');">
+                                </div>
+                                <div
+                                    class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-custom/80 via-slate-custom/35 to-transparent">
+                                    <p class="text-white font-bold leading-tight">In the Lab</p>
+                                    <p class="text-white/80 text-xs">Research environment</p>
+                                </div>
+                            </a>
+                            <a class="group relative aspect-square rounded-xl overflow-hidden border border-gray-100 dark:border-gray-800 bg-gray-100 dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow"
+                                href="https://lh3.googleusercontent.com/aida-public/AB6AXuDNhdOWGyihspWzpQgaO-OySi500CCGeJxmUL5sxs_4ye--DRHfIg5rkbs4akxSxjfCuLXDtGAYuO-P4yAuWajsUhskjvR9lSOALeLeXj09aHf_lBHBL2nKxu8uHruJi1oId9TnYGehl7affBc5-2T-pjfB--1Fq9192IbCQxJC8oLow418SelUuClCRh0DVTvgko6XFlGI_zY5ElmAovSuu7Ww5SLjavdbrYtUFTi3Oa4Q_PiBiDcGkJiBL3vlkFg3383TZ8tV0N8"
+                                target="_blank" rel="noopener noreferrer">
+                                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                    data-alt="Kaarshe office candid"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNhdOWGyihspWzpQgaO-OySi500CCGeJxmUL5sxs_4ye--DRHfIg5rkbs4akxSxjfCuLXDtGAYuO-P4yAuWajsUhskjvR9lSOALeLeXj09aHf_lBHBL2nKxu8uHruJi1oId9TnYGehl7affBc5-2T-pjfB--1Fq9192IbCQxJC8oLow418SelUuClCRh0DVTvgko6XFlGI_zY5ElmAovSuu7Ww5SLjavdbrYtUFTi3Oa4Q_PiBiDcGkJiBL3vlkFg3383TZ8tV0N8');">
+                                </div>
+                                <div
+                                    class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-custom/80 via-slate-custom/35 to-transparent">
+                                    <p class="text-white font-bold leading-tight">Office Candid</p>
+                                    <p class="text-white/80 text-xs">Behind the scenes</p>
+                                </div>
+                            </a>
+                            <a aria-label="View all photos"
+                                class="group relative aspect-square rounded-xl overflow-hidden border border-gray-100 dark:border-gray-800 bg-gray-100 dark:bg-gray-900 shadow-sm hover:shadow-xl transition-shadow"
+                                href="photo-gallery.html">
+                                <div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-500"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhXSEQpNFIaX1f-3IY0YKFYXtUtokERVM3SYD3xzZRVPSO9fdgeH3dY7nSokeja-wuRPUA6nfoHLH6nOorWHzFDKuRPAOBKh3_GYcf3QOAg46rcLsHKmpEQmt5MKLXruSzSx50jceozQlPa0p2ARsjLl0Zso9W11S4hFlVZ0FrJbhy1oKh6d2u8lzhXcRsd5LsvKz6ez2QK770_6l8dsqcRqUO-XwbAmzOQ6dh0Gh-Z-nabOYoqvse4_tap2TdIRlW1zGx48-dgfo');">
+                                </div>
+                                <div class="absolute inset-0 bg-slate-custom/35"></div>
+                                <div
+                                    class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-custom/80 via-slate-custom/35 to-transparent">
+                                    <p class="text-white font-bold leading-tight">+12 More</p>
+                                    <p class="text-white/80 text-xs">View full gallery</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-8 border border-primary/20 bg-primary/5 rounded-2xl">
+                        <h4 class="font-bold text-lg mb-2">Media Inquiries</h4>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">For interview requests or speaking
+                            engagements, please contact the press office.</p>
+                        <a class="text-primary font-bold text-sm flex items-center gap-2 hover:underline"
+                            href="mailto:press@kaarshe.vision">
+                            press@kaarshe.vision
+                            <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <section class="py-24 bg-primary text-white overflow-hidden relative">
+        <div class="absolute right-0 top-0 h-full w-1/3 opacity-10 pointer-events-none">
+            <span class="material-symbols-outlined text-[400px]">mail</span>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-8">GET THE VISION <br /> DELIVERED TO YOUR
+                    INBOX.</h2>
+                <p class="text-white/80 text-lg mb-12 font-medium">Join 15,000+ policy makers and researchers receiving
+                    weekly briefs on the future of governance.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl">
+                    <input
+                        class="flex-1 bg-white/10 border-white/30 rounded-full px-6 py-4 placeholder:text-white/50 focus:bg-white/20 focus:ring-0 text-white font-medium border"
+                        placeholder="Your Email Address" type="email" />
+                    <button
+                        class="bg-white text-primary px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-gray-100 transition-colors shadow-xl"
+                        type="button">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-background-light dark:bg-background-dark py-16 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between gap-12">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm">insights</span>
+                        </div>
+                        <h2 class="text-lg font-black tracking-tighter uppercase italic">Kaarshe</h2>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Defining the next generation of policy through rigorous data analysis and visionary thinking.
+                    </p>
+                    <div class="flex gap-4">
+                        <a aria-label="Email" class="text-gray-400 hover:text-primary transition-colors"
+                            href="mailto:hello@kaarshe.example"><span class="material-symbols-outlined">mail</span></a>
+                        <a aria-label="X (Twitter)" class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://x.com" rel="noopener noreferrer" target="_blank">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2H21.5l-7.116 8.134L22.75 22h-6.54l-5.13-6.708L5.21 22H1.95l7.61-8.7L1.25 2h6.706l4.637 6.09L18.244 2Zm-1.147 18.03h1.804L6.95 3.866H5.016l12.08 16.164Z" />
+                            </svg>
+                        </a>
+                        <a aria-label="Facebook" class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://facebook.com" rel="noopener noreferrer" target="_blank">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6h1.6V5.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V11H7.5v3h2.6v8h3.4Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Platforms</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="research.html">Research</a></li>
+                            <li><a class="hover:text-primary" href="insights.html">Blog</a></li>
+                            <li><a class="hover:text-primary" href="podcasts.html">Podcasts</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Company</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="about.html">About</a></li>
+                            <li><a class="hover:text-primary" href="contact.html">Contact</a></li>
+                            <li><a class="hover:text-primary" href="speaking.html">Speaking</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Legal</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="privacy.html">Privacy</a></li>
+                            <li><a class="hover:text-primary" href="terms.html">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                <p>© 2024 KAARSHE VISIONARY. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-8">
+                    <a href="privacy.html">PRIVACY</a>
+                    <a href="terms.html">TERMS</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const button = document.getElementById('mobileNavButton');
+            const menu = document.getElementById('mobileNav');
+            if (!button || !menu) return;
+
+            function setOpen(isOpen) {
+                menu.classList.toggle('hidden', !isOpen);
+                button.setAttribute('aria-expanded', String(isOpen));
+                const icon = button.querySelector('.material-symbols-outlined');
+                if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+            }
+
+            setOpen(false);
+            button.addEventListener('click', () => {
+                const isOpen = button.getAttribute('aria-expanded') === 'true';
+                setOpen(!isOpen);
+            });
+        })();
+
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeToggleIcon');
+            const text = document.getElementById('themeToggleText');
+            if (!toggle) return;
+
+            function isDark() {
+                return root.classList.contains('dark');
+            }
+
+            function sync() {
+                const dark = isDark();
+                toggle.setAttribute('aria-pressed', String(dark));
+                toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                if (icon) icon.textContent = dark ? 'light_mode' : 'dark_mode';
+                if (text) text.textContent = dark ? 'Light' : 'Dark';
+            }
+
+            toggle.addEventListener('click', () => {
+                const nextDark = !isDark();
+                root.classList.toggle('dark', nextDark);
+                try {
+                    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+                } catch (e) { }
+                sync();
+            });
+
+            sync();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Insights | Kaarshe</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3d7af5",
+                        "background-light": "#f8f9fc",
+                        "background-dark": "#101622",
+                        "slate-custom": "#0d121c",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <script>
+            (function () {
+                try {
+                    const stored = localStorage.getItem('theme');
+                    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    const useDark = stored ? stored === 'dark' : prefersDark;
+                    document.documentElement.classList.toggle('dark', useDark);
+                } catch (e) { }
+            })();
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-header {
+            backdrop-filter: blur(12px);
+            background-color: rgba(248, 249, 252, 0.8);
+        }
+
+        .dark .glass-header {
+            background-color: rgba(16, 22, 34, 0.8);
+        }
+
+        @layer utilities {
+            .masonry-grid {
+                column-count: 1;
+                column-gap: 1.5rem;
+            }
+
+            @media (min-width: 768px) {
+                .masonry-grid {
+                    column-count: 2;
+                    column-gap: 1.5rem;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                .masonry-grid {
+                    column-count: 3;
+                    column-gap: 1.5rem;
+                }
+            }
+
+            .masonry-item {
+                break-inside: avoid;
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-custom dark:text-white font-display transition-colors duration-300 overflow-x-hidden">
+    <!-- Sticky Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-20">
+            <div class="flex items-center gap-6 lg:gap-10">
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined text-xl">insights</span>
+                    </div>
+                    <h2 class="hidden sm:block text-xl font-black tracking-tighter uppercase italic">Kaarshe</h2>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="vision.html">THE VISION</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="research.html">RESEARCH</a>
+                    <a aria-current="page" class="text-sm font-semibold tracking-wide text-primary"
+                        href="insights.html">INSIGHTS</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="bio.html">BIO</a>
+                    <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                        href="about.html">ABOUT</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-6">
+                <button aria-label="Toggle dark mode" aria-pressed="false"
+                    class="inline-flex items-center gap-2 rounded-full border border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-colors px-3 sm:px-4 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest"
+                    id="themeToggle" type="button">
+                    <span class="material-symbols-outlined text-base" id="themeToggleIcon">dark_mode</span>
+                    <span class="hidden sm:inline" id="themeToggleText">Dark</span>
+                </button>
+                <a class="bg-primary hover:bg-blue-600 text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest transition-all shadow-lg shadow-primary/20"
+                    href="contact.html">Connect</a>
+                <button aria-controls="mobileNav" aria-expanded="false"
+                    class="md:hidden inline-flex items-center justify-center size-11 rounded-full border border-gray-200 dark:border-gray-800 hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
+                    id="mobileNavButton" type="button">
+                    <span class="material-symbols-outlined text-gray-600 dark:text-gray-300">menu</span>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden border-t border-gray-200 dark:border-gray-800" id="mobileNav">
+            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-5 flex flex-col gap-3">
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="vision.html">THE VISION</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="research.html">RESEARCH</a>
+                <a class="text-sm font-semibold tracking-wide text-primary" href="insights.html">INSIGHTS</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="bio.html">BIO</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="about.html">ABOUT</a>
+                <a class="text-sm font-semibold tracking-wide hover:text-primary transition-colors"
+                    href="contact.html">CONTACT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-20">
+        <div class="max-w-3xl mb-14">
+            <span
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/40 text-primary text-[10px] font-bold tracking-[0.2em] uppercase">
+                <span class="material-symbols-outlined text-sm">article</span>
+                Insights &amp; Perspectives
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight mt-6 leading-[1.05]">
+                Strategy. Evidence. <span class="text-primary italic">Action.</span>
+            </h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-6 text-lg leading-relaxed font-medium">
+                Explore essays, briefings, and research-driven commentary on governance, diplomacy, innovation, and
+                economic resilience.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-10">
+                <button class="px-6 py-2.5 bg-slate-custom text-white rounded-full text-sm font-bold">All
+                    Articles</button>
+                <button
+                    class="px-6 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-sm font-bold hover:border-primary hover:text-primary transition-all">Governance</button>
+                <button
+                    class="px-6 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-sm font-bold hover:border-primary hover:text-primary transition-all">Economics</button>
+                <button
+                    class="px-6 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-sm font-bold hover:border-primary hover:text-primary transition-all">Diplomacy</button>
+                <button
+                    class="px-6 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 rounded-full text-sm font-bold hover:border-primary hover:text-primary transition-all">FutureTech</button>
+            </div>
+        </div>
+
+        <!-- Masonry-style articles (adapted from code5, restyled to match index.html) -->
+        <div class="masonry-grid">
+            <article
+                class="masonry-item group bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img alt="Policy analysis"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHnt7fgRGiYR8FCRg_VoD6I5mS8ajW2tIgsoXR2ujOgvJEE_pHptVMApBU31v6mEQbCXcqjzIhaSsKCE75VUqBNFlLlBtYnIMXBVddUHFlYc_lSYDZluCmqYFfRwopE54P8KS5L2P-0O9KBTwmI4RpyMm-oIOthgBsnvV_Q2Nzujm8f9Gv_XKNqwtVoYU0Bt7yjENpJe0gmrIXDrnDwunUCQkF5C-yJgyLNPz7sywtD4BToCgNgNh1MHXOi-aGh8ESlW48hhWEHd4" />
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span
+                            class="bg-white/90 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Governance</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div
+                        class="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+                        <span>Oct 14, 2024</span>
+                        <span class="size-1 bg-gray-300 rounded-full"></span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-sm">schedule</span> 12 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 leading-tight group-hover:text-primary transition-colors">
+                        Reimagining Global Cooperation: A New Multilateral Framework
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        As geopolitical landscapes shift, institutions must evolve to meet the challenges of digital
+                        sovereignty and climate migration.
+                    </p>
+                    <a class="inline-flex items-center gap-2 text-slate-custom dark:text-white font-bold text-sm hover:gap-3 transition-all"
+                        href="post.html">
+                        Read Article <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                    </a>
+                </div>
+            </article>
+
+            <article
+                class="masonry-item group bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img alt="Supply chain risk"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhXSEQpNFIaX1f-3IY0YKFYXtUtokERVM3SYD3xzZRVPSO9fdgeH3dY7nSokeja-wuRPUA6nfoHLH6nOorWHzFDKuRPAOBKh3_GYcf3QOAg46rcLsHKmpEQmt5MKLXruSzSx50jceozQlPa0p2ARsjLl0Zso9W11S4hFlVZ0FrJbhy1oKh6d2u8lzhXcRsd5LsvKz6ez2QK770_6l8dsqcRqUO-XwbAmzOQ6dh0Gh-Z-nabOYoqvse4_tap2TdIRlW1zGx48-dgfo" />
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span
+                            class="bg-white/90 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Economics</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div
+                        class="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+                        <span>Oct 10, 2024</span>
+                        <span class="size-1 bg-gray-300 rounded-full"></span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-sm">schedule</span> 6 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 leading-tight group-hover:text-primary transition-colors">
+                        The Decoupling Debate: Managing Risk in Global Supply Chains
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        A pragmatic view on strategic autonomy, critical inputs, and the trade-offs of resilience.
+                    </p>
+                    <a class="inline-flex items-center gap-2 text-slate-custom dark:text-white font-bold text-sm hover:gap-3 transition-all"
+                        href="post-decoupling-debate.html">
+                        Read Article <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                    </a>
+                </div>
+            </article>
+
+            <article
+                class="masonry-item group bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img alt="Town hall"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP-RIhTRxgLAhISefskewpcWgWvP690H-5sWB7et0szRWQDUSRvpgXK18NhZvaxgeAxbqV8RcxaMJy1ASIxvPATaP48NSqNqXkxWegiE2_6wd4qSXo1r9oVIcnNJTa-QyxhabBjza5Xk-aSSBwM2hs6EutN_xOIlDTEk8GzMeShKi2v6Bcsluof0dg6TGZy7gyWx20th9f7DnHP69h6_w7ZJfSxPdgo3VLDoAyoxPfl5EmYj5TaxLpKHtp7FUp_sadYUHm7fB8b6M" />
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span
+                            class="bg-white/90 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Diplomacy</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div
+                        class="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+                        <span>Oct 08, 2024</span>
+                        <span class="size-1 bg-gray-300 rounded-full"></span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-sm">schedule</span> 8 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 leading-tight group-hover:text-primary transition-colors">
+                        Civic Engagement in the Age of AI
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        How public institutions can use AI without losing legitimacy, participation, or trust.
+                    </p>
+                    <a class="inline-flex items-center gap-2 text-slate-custom dark:text-white font-bold text-sm hover:gap-3 transition-all"
+                        href="post-civic-engagement-ai.html">
+                        Read Article <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                    </a>
+                </div>
+            </article>
+
+            <article
+                class="masonry-item group bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img alt="Institutional stability"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHnt7fgRGiYR8FCRg_VoD6I5mS8ajW2tIgsoXR2ujOgvJEE_pHptVMApBU31v6mEQbCXcqjzIhaSsKCE75VUqBNFlLlBtYnIMXBVddUHFlYc_lSYDZluCmqYFfRwopE54P8KS5L2P-0O9KBTwmI4RpyMm-oIOthgBsnvV_Q2Nzujm8f9Gv_XKNqwtVoYU0Bt7yjENpJe0gmrIXDrnDwunUCQkF5C-yJgyLNPz7sywtD4BToCgNgNh1MHXOi-aGh8ESlW48hhWEHd4" />
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span
+                            class="bg-white/90 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Governance</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div
+                        class="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+                        <span>Oct 05, 2024</span>
+                        <span class="size-1 bg-gray-300 rounded-full"></span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-sm">schedule</span> 15 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 leading-tight group-hover:text-primary transition-colors">
+                        Constitutional Reforms: Stability for the Next Generation
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        A structured view of safeguards that strengthen institutions, accountability, and civic trust.
+                    </p>
+                    <a class="inline-flex items-center gap-2 text-slate-custom dark:text-white font-bold text-sm hover:gap-3 transition-all"
+                        href="post-constitutional-reforms.html">
+                        Read Article <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                    </a>
+                </div>
+            </article>
+
+            <article
+                class="masonry-item group bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img alt="Library"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzCwdApnVjbwTSx6H2pBm7qSMybnZcyoXm-oMYv4mw_i_NtR3VPiXnSq5MhGA9nh9QzglqFCMDT4MeoaTtdA-Tmz5L9DPPgKfg112yto_RZY4FBNEzqJ-_mEvD3AZXJyyw1kNWrf6Ywkh9JeFxy-Yk_h8yT2mwCvSrmv7L46VoJsC6jcJ0Piweh7UxU-HlNMkVwbJyN3L1W5Y3BSqoe-Dqvs-tZSlEKElepPy-fuuHcCqYoGzV7nmMUSbjaYw0qpYaE6VcJifJOg4" />
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span
+                            class="bg-white/90 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Archives</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div
+                        class="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+                        <span>Oct 02, 2024</span>
+                        <span class="size-1 bg-gray-300 rounded-full"></span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-sm">schedule</span> 7 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 leading-tight group-hover:text-primary transition-colors">Digital
+                        Preservation of Legislative Heritage</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">Securing democratic records
+                        through resilient governance infrastructure.</p>
+                    <a class="inline-flex items-center gap-2 text-slate-custom dark:text-white font-bold text-sm hover:gap-3 transition-all"
+                        href="post-digital-preservation.html">
+                        Read Article <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                    </a>
+                </div>
+            </article>
+
+            <article
+                class="masonry-item group bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-800 rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img alt="City planning"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhXSEQpNFIaX1f-3IY0YKFYXtUtokERVM3SYD3xzZRVPSO9fdgeH3dY7nSokeja-wuRPUA6nfoHLH6nOorWHzFDKuRPAOBKh3_GYcf3QOAg46rcLsHKmpEQmt5MKLXruSzSx50jceozQlPa0p2ARsjLl0Zso9W11S4hFlVZ0FrJbhy1oKh6d2u8lzhXcRsd5LsvKz6ez2QK770_6l8dsqcRqUO-XwbAmzOQ6dh0Gh-Z-nabOYoqvse4_tap2TdIRlW1zGx48-dgfo" />
+                    <div class="absolute top-4 left-4 flex gap-2">
+                        <span
+                            class="bg-white/90 backdrop-blur-md text-primary text-[10px] font-extrabold uppercase tracking-widest px-3 py-1.5 rounded-full">Urban
+                            Policy</span>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div
+                        class="flex items-center gap-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">
+                        <span>Sep 28, 2024</span>
+                        <span class="size-1 bg-gray-300 rounded-full"></span>
+                        <span class="flex items-center gap-1"><span
+                                class="material-symbols-outlined text-sm">schedule</span> 5 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 leading-tight group-hover:text-primary transition-colors">
+                        The Future of Urban Governance
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+                        Leveraging data and civic design to build smarter, more inclusive capital cities.
+                    </p>
+                    <a class="inline-flex items-center gap-2 text-slate-custom dark:text-white font-bold text-sm hover:gap-3 transition-all"
+                        href="post-future-urban-governance.html">
+                        Read Article <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="mt-12 flex justify-center items-center gap-2">
+            <button
+                class="size-10 flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-800 hover:border-primary text-gray-500 hover:text-primary transition-all"
+                type="button">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button
+                class="size-10 flex items-center justify-center rounded-full bg-primary text-white font-bold text-sm"
+                type="button">1</button>
+            <button
+                class="size-10 flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-800 hover:border-primary text-gray-500 hover:text-primary transition-all font-bold text-sm"
+                type="button">2</button>
+            <button
+                class="size-10 flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-800 hover:border-primary text-gray-500 hover:text-primary transition-all"
+                type="button">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- High-Contrast Newsletter (same pattern as index.html) -->
+    <section class="py-24 bg-primary text-white overflow-hidden relative">
+        <div class="absolute right-0 top-0 h-full w-1/3 opacity-10 pointer-events-none">
+            <span class="material-symbols-outlined text-[400px]">mail</span>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-8">GET THE VISION <br /> DELIVERED TO YOUR
+                    INBOX.</h2>
+                <p class="text-white/80 text-lg mb-12 font-medium">Join readers receiving weekly briefs on the future of
+                    governance.</p>
+                <form class="flex flex-col sm:flex-row gap-4 max-w-xl">
+                    <input
+                        class="flex-1 bg-white/10 border-white/30 rounded-full px-6 py-4 placeholder:text-white/50 focus:bg-white/20 focus:ring-0 text-white font-medium border"
+                        placeholder="Your Email Address" type="email" />
+                    <button
+                        class="bg-white text-primary px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-gray-100 transition-colors shadow-xl"
+                        type="submit">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimalist Footer (from index.html) -->
+    <footer class="bg-background-light dark:bg-background-dark py-16 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between gap-12">
+                <div class="max-w-xs">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+                            <span class="material-symbols-outlined text-sm">insights</span>
+                        </div>
+                        <h2 class="text-lg font-black tracking-tighter uppercase italic">Kaarshe</h2>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Defining the next generation of policy through rigorous data analysis and visionary thinking.
+                    </p>
+                    <div class="flex gap-4">
+                        <a aria-label="Email" class="text-gray-400 hover:text-primary transition-colors"
+                            href="mailto:hello@kaarshe.example"><span class="material-symbols-outlined">mail</span></a>
+                        <a aria-label="X (Twitter)" class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://x.com" rel="noopener noreferrer" target="_blank">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2H21.5l-7.116 8.134L22.75 22h-6.54l-5.13-6.708L5.21 22H1.95l7.61-8.7L1.25 2h6.706l4.637 6.09L18.244 2Zm-1.147 18.03h1.804L6.95 3.866H5.016l12.08 16.164Z" />
+                            </svg>
+                        </a>
+                        <a aria-label="Facebook" class="text-gray-400 hover:text-primary transition-colors"
+                            href="https://facebook.com" rel="noopener noreferrer" target="_blank">
+                            <svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.9.3-1.6 1.6-1.6h1.6V5.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2V11H7.5v3h2.6v8h3.4Z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Platforms</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="research.html">Research</a></li>
+                            <li><a class="hover:text-primary" href="insights.html">Blog</a></li>
+                            <li><a class="hover:text-primary" href="podcasts.html">Podcasts</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Company</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="about.html">About</a></li>
+                            <li><a class="hover:text-primary" href="contact.html">Contact</a></li>
+                            <li><a class="hover:text-primary" href="speaking.html">Speaking</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-span-2 md:col-span-1">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-slate-custom dark:text-white mb-6">
+                            Legal</h4>
+                        <ul class="space-y-4 text-sm text-gray-500">
+                            <li><a class="hover:text-primary" href="privacy.html">Privacy</a></li>
+                            <li><a class="hover:text-primary" href="terms.html">Terms</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="mt-16 pt-8 border-t border-gray-100 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                <p>© 2024 KAARSHE VISIONARY. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-8">
+                    <a href="privacy.html">PRIVACY</a>
+                    <a href="terms.html">TERMS</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const button = document.getElementById('mobileNavButton');
+            const menu = document.getElementById('mobileNav');
+            if (!button || !menu) return;
+
+            function setOpen(isOpen) {
+                menu.classList.toggle('hidden', !isOpen);
+                button.setAttribute('aria-expanded', String(isOpen));
+                const icon = button.querySelector('.material-symbols-outlined');
+                if (icon) icon.textContent = isOpen ? 'close' : 'menu';
+            }
+
+            setOpen(false);
+            button.addEventListener('click', () => {
+                const isOpen = button.getAttribute('aria-expanded') === 'true';
+                setOpen(!isOpen);
+            });
+        })();
+
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeToggleIcon');
+            const text = document.getElementById('themeToggleText');
+            if (!toggle) return;
+
+            function isDark() {
+                return root.classList.contains('dark');
+            }
+
+            function sync() {
+                const dark = isDark();
+                toggle.setAttribute('aria-pressed', String(dark));
+                toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                if (icon) icon.textContent = dark ? 'light_mode' : 'dark_mode';
+                if (text) text.textContent = dark ? 'Light' : 'Dark';
+            }
+
+            toggle.addEventListener('click', () => {
+                const nextDark = !isDark();
+                root.classList.toggle('dark', nextDark);
+                try {
+                    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+                } catch (e) { }
+                sync();
+            });
+
+            sync();
+        })();
+    </script>
+</body>
+
+</html>
